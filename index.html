@@ -196,7 +196,7 @@ async function getText(u,ms=25000){const ac=new AbortController(),t=setTimeout((
 async function fetchGrid(name,id=SHEET_ID){
   const q=Date.now(),g=GIDS[name],base=`https://docs.google.com/spreadsheets/d/${id}`;
   const urls=[`${base}/gviz/tq?tqx=out:csv&headers=0&sheet=${encodeURIComponent(name)}&_=${q}`];
-  if(g!=null){urls.push(`${base}/gviz/tq?tqx=out:csv&headers=0&gid=${g}&_=${q}`,`${base}/export?format=csv&gid=${g}&_=${q}`);}
+  if(g!=null){urls.unshift(`${base}/export?format=csv&gid=${g}&_=${q}`);}
   let last=null;
   for(let round=0;round<2;round++){
     for(const u of urls){try{return parseCSV(await getText(u));}catch(e){last=e;if(e.message=='not csv'||e.http==401||e.http==403)throw e;}}
