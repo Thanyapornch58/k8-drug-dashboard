@@ -190,9 +190,62 @@ html[data-theme=xmas] #fz .fza{color:#9B1C24}
 #thm button[data-t=xmas]{background:linear-gradient(135deg,#C62828 0 50%,#2E7D32 50% 100%)}
 #thm button[data-t=xmas].on::after{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
 #thm button[data-t=def]{background:linear-gradient(135deg,#14284B 0 55%,#12607A 55% 100%)}#thm button[data-t=def].on::after{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+/* ---- การ์ดติ๊กเลือก: เทียบมูลค่า 1 ปี กับ 2 ปี ---- */
+.k4c.sel2{flex-direction:row;align-items:center;gap:18px}
+.k4c.sel2 .sl{flex:none;min-width:0}
+.y2{flex:1;min-width:170px;border-left:1px dashed var(--tintl);padding-left:18px;display:flex;flex-direction:column;gap:3px;align-self:stretch;justify-content:center}
+.y2 .yr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--ink2);font-weight:600}
+.y2 .yr b{font-size:19px;font-weight:800;color:var(--navy);white-space:nowrap}.y2 .yr b small{font-size:11.5px;font-weight:600;color:var(--ink2);margin-left:4px}
+.y2 .yr.hi{margin-top:4px;color:var(--navy)}.y2 .yr.hi b{font-size:23px;color:var(--green)}
+.y2 .yr em{font-style:normal;font-weight:800;font-size:11.5px;background:var(--green);color:#fff;border-radius:6px;padding:1px 6px;margin-left:3px}
+.y2 .yb{height:6px;border-radius:4px;background:var(--tint);overflow:hidden}.y2 .yb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#9FB8D8,#6C8FBF);transition:width .35s}
+.y2 .yr.hi+.yb i{background:linear-gradient(90deg,#4FB27E,var(--green))}
+.y2 .yn{font-size:11.5px;color:var(--ink2);margin-top:3px}
+@media(max-width:1300px){.k4c.sel2{flex-direction:column;align-items:stretch}.y2{border-left:0;border-top:1px dashed var(--tintl);padding:8px 0 0}}
+.y2 .yr span{white-space:nowrap}.y2 .yr.hi b{font-size:21px}
+.y2{min-width:0}.k4c.sel2 .sl{flex:0 1 auto}
+@media(max-width:1560px){.y2 .yr b small{display:none}.y2 .yr span{font-size:12.5px}}
+
+/* ---- เมนู ⑥ รายงานสถานะ ---- */
+:root{--r7no:#C8453B}
+#p7 .h4t em{font-style:normal;color:var(--green)}
+.r7hero{display:flex;gap:28px;align-items:center;background:#fff;border-radius:18px;padding:22px 26px;margin:14px 0;box-shadow:0 1px 2px rgba(20,40,75,.06),0 10px 28px rgba(20,40,75,.08)}
+.r7ring{flex:none;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--tint) 0);display:grid;place-items:center;position:relative}
+.r7ring::before{content:"";position:absolute;inset:16px;border-radius:50%;background:#fff}
+.r7ring div{position:relative;text-align:center;line-height:1.1}.r7ring b{display:block;font-size:42px;font-weight:800;color:var(--navy)}.r7ring small{font-size:13px;color:var(--ink2);font-weight:600}
+.r7m{flex:1;min-width:0}.r7ttl{font-size:16px;color:var(--ink2);font-weight:600;margin-bottom:8px}.r7ttl b{font-size:24px;color:var(--r7no);font-weight:800;margin:0 2px}
+.r7bar{display:flex;height:14px;border-radius:9px;overflow:hidden;background:var(--tint);gap:2px}.r7bar i{display:block;height:100%}.r7bar.s{height:9px}
+.r7bar i.ok,.r7pb i.ok{background:var(--green)}.r7bar i.go,.r7pb i.go{background:var(--amber)}.r7bar i.no,.r7pb i.no{background:var(--r7no)}
+.r7k{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.r7c{font:inherit;text-align:left;border:0;cursor:pointer;background:var(--bg);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:2px;border-left:5px solid var(--green);transition:transform .12s,box-shadow .15s}
+.r7c.go{border-left-color:var(--amber)}.r7c.no{border-left-color:var(--r7no)}
+.r7c:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,40,75,.12)}
+.r7c .l{font-size:13.5px;font-weight:600;color:var(--ink2)}.r7c .v{font-size:38px;font-weight:800;color:var(--navy);line-height:1.1}.r7c .v small{font-size:15px;font-weight:600;color:var(--ink2);margin-left:6px}.r7c .s{font-size:12.5px;color:var(--ink2)}
+.r7pv{margin-top:0}.r7pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.r7p{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:box-shadow .15s,transform .12s}
+.r7p:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(20,40,75,.12)}
+.r7p .t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13px;color:var(--ink2)}.r7p .t b:first-child{font-size:16px;color:var(--navy)}.r7p .t span b{color:var(--green);font-size:15px}
+.r7p .m{font-size:12.5px;color:var(--ink2)}
+#card7{margin-top:14px}
+#chips7 .chip b{margin-left:7px;opacity:.75}
+#t7tb td.c{text-align:center;color:var(--ink2)}
+.r7s{display:inline-block;border-radius:99px;padding:2px 11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.r7s.ok{background:#DDF1E5;color:#1E6B45}.r7s.go{background:#FCEBC9;color:#8A5A00}.r7s.no{background:#FBE0DD;color:#A3322A}
+.r7pb{display:inline-block;vertical-align:middle;width:130px;height:8px;border-radius:5px;background:var(--tint);overflow:hidden;margin-right:10px}.r7pb i{display:block;height:100%;border-radius:5px}
+.r7pt{font-size:13px;color:var(--ink2);white-space:nowrap}
+#t7tb thead th{position:sticky;top:0;background:var(--tint);z-index:2}
+#t7tb tr.r7r:hover td{background:#F4F9FB}.dim{color:var(--ink2)}
+#z7{font-weight:700}
+#card7.zoom{position:fixed;inset:0!important;z-index:80;margin:0;border-radius:0!important;display:flex;flex-direction:column;padding:14px 20px 12px!important;overflow:hidden!important;box-shadow:none}
+#card7.zoom .tw.tall{flex:1 1 auto;min-height:0;max-height:none!important;overflow:auto;border-radius:10px}
+#card7.zoom .note{display:none}
+@media(max-width:900px){.r7hero{flex-direction:column;align-items:stretch}.r7ring{align-self:center}.r7k{grid-template-columns:1fr}}
+html[data-theme] #p7 .r7c{background:var(--bg)}
+@media print{#p7 .r7c{box-shadow:none}}
 </style></head><body><div id="zr">
 <header class="hero"><div class="wrap"><div class="herotop"><div><h1>แดชบอร์ดแผนจัดซื้อยาร่วมเขตสุขภาพที่ 8 · ปีงบประมาณ 2570</h1><p>ยา 100 รายการ · 88 โรงพยาบาล · 7 จังหวัด</p></div><div class="upd"><div class="updrow"><div id="fz" role="group" aria-label="ปรับขนาดตัวอักษรและหน้าจอ"><button id="fzA" class="fza" type="button" aria-label="อัตโนมัติ (AI ปรับตามอุปกรณ์)" title="AI ปรับขนาดให้พอดีกับอุปกรณ์นี้">Auto</button><button id="fzM" class="fzb" type="button" aria-label="ย่อ">A−</button><div class="fzl" aria-live="polite"><span id="fzMode">อัตโนมัติ</span><b id="fzV">100%</b></div><button id="fzP" class="fzb" type="button" aria-label="ขยาย">A+</button></div><button id="refresh" class="updbtn" title="อัปเดตข้อมูลจาก Google Sheet">↻ อัปเดต</button></div><div id="updTxt" class="updtxt">กำลังเชื่อมต่อ…</div><div id="fileBox" style="display:none;margin-top:6px;text-align:right"><label class="updtxt" style="cursor:pointer;text-decoration:underline">หรือโหลดจากไฟล์ .xlsx ที่ดาวน์โหลดจากชีต<input type="file" id="xf" accept=".xlsx" hidden></label></div><div id="thm" role="group" aria-label="ธีมสี"><span class="tl">ธีมสี</span><button type="button" data-t="def" title="สีเดิม" aria-label="ธีมสีเดิม"></button><button type="button" data-t="blue" title="ฟ้าอ่อน" aria-label="ธีมฟ้าอ่อน"></button><button type="button" data-t="mint" title="เขียวมิ้นต์" aria-label="ธีมเขียวมิ้นต์"></button><button type="button" data-t="pink" title="ชมพู" aria-label="ธีมชมพู"></button><button type="button" data-t="lav" title="ม่วงลาเวนเดอร์" aria-label="ธีมม่วงลาเวนเดอร์"></button><button type="button" data-t="xmas" title="คริสต์มาส" aria-label="ธีมคริสต์มาส"></button></div></div></div>
-<div class="menu" id="menu"><button data-p="p1" class="on">① ยา 100 รายการ</button><button data-p="p2">② ตรวจชื่อยา</button><button data-p="p3">③ มูลค่ารายจังหวัด</button><button data-p="p4">④ นวัตกรรมไทย / GPO</button><button data-p="p6">⑤ ฐานข้อมูล</button></div></div></header>
+<div class="menu" id="menu"><button data-p="p1" class="on">① ยา 100 รายการ</button><button data-p="p2">② ตรวจชื่อยา</button><button data-p="p3">③ มูลค่ารายจังหวัด</button><button data-p="p4">④ นวัตกรรมไทย / GPO</button><button data-p="p6">⑤ ฐานข้อมูล</button><button data-p="p7">⑥ รายงานสถานะ</button></div></div></header>
 <main class="wrap">
 
 <section class="panel on" id="p1">
@@ -251,6 +304,16 @@ html[data-theme=xmas] #fz .fza{color:#9B1C24}
    <div class="tw tall"><table><thead><tr><th>ลำดับ</th><th>รหัส GPU</th><th>ชื่อยา</th><th class="n">ราคาต่อ PACK</th><th class="n">PACK</th><th>หน่วย</th><th class="n">จำนวนจัดซื้อทั้งปี<br><small style="font-weight:400">(หน่วยย่อย)</small></th><th class="n">ราคาต่อหน่วย<br><small style="font-weight:400">(หารแพ็ค = 1)</small></th><th class="n">มูลค่าจัดซื้อทั้งปี (บาท)<br><small style="font-weight:400">ปริมาณ × ราคาต่อหน่วย</small></th></tr></thead><tbody id="b6"></tbody><tfoot id="f6"></tfoot></table></div></div>
   <div id="chk6" class="bn" style="margin:12px 0 0"></div>
   <p class="note" id="n6"></p></div>
+</section>
+<section class="panel" id="p7">
+ <div class="ch" style="margin-bottom:0"><div><h1 class="h4t" id="h7t"></h1></div></div>
+ <div class="r7hero" id="r7hero"></div>
+ <div class="card r7pv"><div class="ch"><h2>ความคืบหน้ารายจังหวัด</h2></div><div class="r7pg" id="r7pg"></div></div>
+ <div class="card" id="card7"><div class="ch"><h2 id="t7">รายชื่อโรงพยาบาล</h2><div class="acts"><button class="x" id="x7">Excel</button><button id="z7" title="ขยายตารางเต็มจอ">⤢ ขยาย</button></div></div>
+  <div class="ctl" id="chips7"></div>
+  <div class="ctl"><select id="pv7"></select><input type="search" id="q7" placeholder="ค้นหาชื่อโรงพยาบาล หรือจังหวัด …"></div>
+  <div class="tw tall"><table id="t7tb"><thead><tr><th>ลำดับ</th><th>จังหวัด</th><th>โรงพยาบาล</th><th>สถานะ</th><th>ความคืบหน้า (รายการที่กรอก จาก 100)</th><th class="n">มูลค่ารวม (บาท)</th></tr></thead><tbody id="b7"></tbody></table></div>
+  <p class="note">ยืนยันแล้ว = สถานะในชีตเป็น “ยืนยันแล้ว” · เริ่มกรอกแล้ว ยังไม่ยืนยัน = มีรายการที่กรอกแล้วแต่ยังไม่กดยืนยัน · ยังไม่เริ่มกรอก = ยังไม่มีรายการที่กรอก (0 รายการ) · มูลค่ารวมคือผลรวมที่ รพ. กรอกตามชีต</p></div>
 </section>
 </main></div>
 <div id="lb"><img id="lbi" src=""></div><div id="tipc"></div><div id="toast"></div>
@@ -409,7 +472,11 @@ function buildInno(g,M){
     if(c(3)){ const m=/^(.*?)\s*\((\d+)\s*รพ\.?\)/.exec(c(3)); cur.ps.push({prov:(m?m[1]:c(3)).trim(),n:m?+m[2]:0,hosp:c(4).split(/\s*,?\s*\d+\.\s*/).map(z=>z.trim()).filter(Boolean)}); }
     if(c(5)&&c(5)!=='TRADE') cur.inn.push({trade:c(5),maker:c(6),reg:c(7),exp:c(8)});
     if(/gpo/i.test(c(9))) cur.gpo=true; }
-  const out={}; M.order.forEach(no=>{ const it=M.items[no]; const g=String(it.gpu||'').trim(); out[no]=(g&&g!=='-'?byGpu[g]:byNo[String(no)])||{inn:[],gpo:false,ps:[],sel:false}; });
+  const out={}; M.order.forEach(no=>{ const it=M.items[no]; const g=String(it.gpu||'').trim(); const base=(g&&g!=='-'?byGpu[g]:byNo[String(no)])||{inn:[],gpo:false,ps:[],sel:false};
+    /* จังหวัด/รพ.ที่ซื้อ: สร้างจากข้อมูลที่ รพ. กรอกจริง (จำนวน>0) ของโมเดลที่ดึงล่าสุด ไม่ใช้คอลัมน์สรุปในสแนปช็อต */
+    const d={}; it.recs.forEach(r=>{ if(r.qty>0){ const h=M.hosp[r.hi]; (d[h.prov]=d[h.prov]||[]).push('โรงพยาบาล'+h.name.replace(/^รพ\./,'')); } });
+    const ps=Object.keys(d).sort((x,y)=>x.localeCompare(y,'th')).map(p=>({prov:p,n:d[p].length,hosp:d[p].sort((x,y)=>x.localeCompare(y,'th'))}));
+    out[no]=Object.assign({},base,{ps}); });
   return out; }
 
 let toastT=null;function toast(t,err){const e=$('#toast');e.textContent=t;e.className='on'+(err?' err':'');clearTimeout(toastT);toastT=setTimeout(()=>e.className='',2600);}
@@ -514,7 +581,7 @@ $('#tPng').onclick=()=>{const d=sortedP(),W=720,rh=36,H=64+rh*(d.length+2)+30;le
  const y=48+rh*(d.length+1);s+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="#F3F5F9"/><text x="20" y="${y+23}" font-size="14" font-weight="700">รวมทั้งเขต</text><text x="420" y="${y+23}" font-size="14" font-weight="700" text-anchor="end">${f0(totP.q)}</text><text x="${W-20}" y="${y+23}" font-size="14" font-weight="700" text-anchor="end" fill="#17703F">${money(totP.v)}</text></svg>`;svgPng(s,W,H,`ตารางสรุปมูลค่า_${dstamp()}.png`);};
 function pdf(id){const c=$(id);c.classList.add('printing');document.body.classList.add('pp');setTimeout(()=>{window.print();setTimeout(()=>{c.classList.remove('printing');document.body.classList.remove('pp');},500);},50);}
 $('#cPdf').onclick=()=>pdf('#cardC');
-const ZM=[['#cardC','#cZoom','ขยายกราฟเต็มจอ','ย่อกราฟกลับ'],['#cardD','#dZoom','ขยายตารางเต็มจอ','ย่อตารางกลับ'],['#card4','#z4','ขยายตารางเต็มจอ','ย่อตารางกลับ']];
+const ZM=[['#cardC','#cZoom','ขยายกราฟเต็มจอ','ย่อกราฟกลับ'],['#cardD','#dZoom','ขยายตารางเต็มจอ','ย่อตารางกลับ'],['#card4','#z4','ขยายตารางเต็มจอ','ย่อตารางกลับ'],['#card7','#z7','ขยายตารางเต็มจอ','ย่อตารางกลับ']];
 function zoomCard(sel,on){ZM.forEach(([c,b,t1,t2])=>{const on1=on&&c===sel;$(c).classList.toggle('zoom',on1);$(b).textContent=on1?'⤡ ย่อ':'⤢ ขยาย';$(b).title=on1?t2:t1;});document.body.classList.toggle('zm',!!on);}
 ZM.forEach(([c,b])=>{$(b).onclick=()=>zoomCard(c,!$(c).classList.contains('zoom'));$(c).addEventListener('dblclick',e=>{if(!e.target.closest('button,select,input,th'))zoomCard(c,!$(c).classList.contains('zoom'));});});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zoomCard('',false);});
@@ -535,17 +602,24 @@ function psCell(x){if(!x.ps||!x.ps.length)return '<span style="color:#B0B8C8">�
  return `<details class="ph"${open4?' open':''}><summary><span class="phs"><b>${x.ps.length}</b> จังหวัด · <b>${nh}</b> รพ.</span><span class="phc">${chips}</span></summary><div class="phl">${list}</div></details>`;}
 const grp=no=>{const x=M.inno[no];return x.inn.length&&x.gpo?'both':x.inn.length?'inn':x.gpo?'gpo':'none';};
 function expInfo(e){const m=/^(\d{4})\/(\d{1,2})/.exec(e||'');if(!m)return e?`<small>${esc(e)}</small>`:'';const n=new Date(),d=(+m[1])*12+(+m[2]-1)-((n.getFullYear()+543)*12+n.getMonth());const cls=d<0?'h':d<=12?'m':'';return `<span class="${cls?'pill '+cls:''}" style="${cls?'':'color:var(--ink2);font-size:12.5px'}">หมดอายุ ${esc(e)}${d<0?' (แล้ว)':''}</span>`;}
+/* มูลค่า 2 ปี: ต่อ รพ. × ยาที่ติ๊ก → จำนวน×2 คูณราคา/หน่วยเดิม (= มูลค่า÷จำนวน) แล้วรวมทีละ รพ. และรวมทั้งเขต */
+function twoYear(){const sel=new Set(M.order.filter(no=>SEL.has(gKey(no))).map(String));let v1=0,v2=0,q2=0;
+ const per=M.hosp.map(h=>{let a1=0,a2=0;h.recs.forEach(r=>{if(!sel.has(String(r.no)))return;const q=r.qty>0?r.qty:0,v=r.val||0;a1+=v;
+  if(q>0){const up=v/q,Q=q*2;a2+=Q*up;q2+=Q;}else a2+=v*2;});v1+=a1;v2+=a2;return {h:h.name,prov:h.prov,v1:a1,v2:a2};}).filter(x=>x.v1>0);
+ return {v1,v2,q2,per,n:sel.size};}
 function k4(){const n=M.order,c={inn:0,gpo:0,both:0};n.forEach(no=>{const x=M.inno[no];if(x.inn.length)c.inn++;if(x.gpo)c.gpo++;if(x.inn.length&&x.gpo)c.both++;});const selV=n.filter(no=>SEL.has(gKey(no))).reduce((s,no)=>s+M.items[no].valTotal,0);
  const tg=n.length,pc=v=>Math.round(v/tg*100),nTr=n.reduce((q,no)=>q+M.inno[no].inn.length,0);
  const rk=n.slice().sort((a,b)=>M.items[b].valTotal-M.items[a].valTotal||a-b);
  const cnt={inn:c.inn-c.both,gpo:c.gpo-c.both,both:c.both,none:tg-(c.inn+c.gpo-c.both)};
  const dots=rk.map((no,i)=>{const g=grp(no),it=M.items[no];return `<i class="d ${g}${SEL.has(gKey(no))?' sl':''}" title="${i+1}. ${esc(it.name)} · ${money(it.valTotal)}"></i>`;}).join('');
  const lg=[['inn','นวัตกรรมไทยอย่างเดียว'],['gpo','GPO อย่างเดียว'],['both','มีทั้งสองอย่าง'],['none','ไม่มีทั้งสองอย่าง']].map(([k,l])=>`<li><i class="d ${k}"></i><span>${l}</span><b>${cnt[k]}</b></li>`).join('');
+ const Y=twoYear();
+ const f2=v=>(v/1e6).toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2});
  $('#k4').innerHTML=`<div class="mos"><h3>ยา ${tg} รายการ เรียงตามมูลค่าจากมากไปน้อย</h3><div class="mrow"><div class="mg">${dots}</div><div class="mlg"><ul class="lg">${lg}</ul>${SEL.size?'<div class="lgs"><i class="d none sl"></i><span>ติ๊กเลือกซื้อร่วมแล้ว</span><b>'+SEL.size+'</b></div>':''}</div></div></div>
  <div class="kg"><div class="k4c t"><div class="l">มีนวัตกรรมไทย</div><div class="v">${c.inn}<small>รายการ</small></div><div class="s"><b>${pc(c.inn)}%</b> ของ ${tg} รายการ · ${nTr} ตราสินค้า</div></div>
  <div class="k4c a"><div class="l">มี GPO</div><div class="v">${c.gpo}<small>รายการ</small></div><div class="s"><b>${pc(c.gpo)}%</b> ของ ${tg} รายการ</div></div>
  <div class="k4c i"><div class="l">มีทั้งสองอย่าง</div><div class="v">${c.both}<small>รายการ</small></div><div class="s"><b>${pc(c.both)}%</b> ของ ${tg} รายการ</div></div>
- <div class="k4c g"><div class="l">ติ๊กเลือกซื้อร่วมแล้ว</div><div class="v" id="selN">${SEL.size}<small>รายการ</small></div><div class="s">มูลค่ารวม <b>${(selV/1e6).toLocaleString('th-TH',{maximumFractionDigits:1})}</b> ล้านบาท</div></div></div>`;
+ <div class="k4c g sel2"><div class="sl"><div class="l">ติ๊กเลือกซื้อร่วมแล้ว</div><div class="v" id="selN">${SEL.size}<small>รายการ</small></div><div class="s">มูลค่ารวม <b>${(selV/1e6).toLocaleString('th-TH',{maximumFractionDigits:1})}</b> ล้านบาท</div></div><div class="y2" title="ยาที่ติ๊ก ${SEL.size} รายการ · จำนวนซื้อ × 2 ปี · ราคาต่อหน่วยเท่าเดิม · 1 ปี ฿${Y.v1.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})} → 2 ปี ฿${Y.v2.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2})} · รวมจาก ${Y.per.length} รพ."><div class="yr"><span>มูลค่า 1 ปี</span><b>${f2(Y.v1)}<small>ล้านบาท</small></b></div><div class="yb"><i style="width:${Y.v1?50:0}%"></i></div><div class="yr hi"><span>มูลค่า 2 ปี <em>×2</em></span><b>${f2(Y.v2)}<small>ล้านบาท</small></b></div><div class="yb"><i style="width:${Y.v2?100:0}%"></i></div><div class="yn">หน่วย: ล้านบาท · คิดรายยา รายโรงพยาบาล แล้วรวม · ${Y.per.length} รพ.</div></div></div></div>`;
  const cc={all:n.length,inn:0,gpo:0,both:0,sel:SEL.size};n.forEach(no=>{const x=M.inno[no];if(x.inn.length)cc.inn++;if(x.gpo)cc.gpo++;if(x.inn.length&&x.gpo)cc.both++;});
  $('#chips4').innerHTML=[['all','ทั้งหมด'],['inn','นวัตกรรมไทย'],['gpo','GPO'],['both','มีทั้งสองอย่าง'],['sel','ติ๊กเลือกแล้ว']].map(([k,l])=>`<button class="chip ${f4==k?'on':''}" data-f="${k}">${l}<b>${cc[k]}</b></button>`).join('');
  $$('#chips4 .chip').forEach(b=>b.onclick=()=>{f4=b.dataset.f;r4();});}
@@ -753,7 +827,7 @@ $('#x6').onclick=exportTP;
 /* ===== โหลดข้อมูลชีต ===== */
 function badge(m,txt){for(const [b,t] of [['#badge','#badgeTxt'],['#badge4','#badgeTxt4'],['#badge6','#badgeTxt6']]){$(b).className='badge '+(m=='live'?'live':'snap');$(t).textContent=txt;}}
 function renderSheets(){aggP();$('#chart').innerHTML=chartSVG();renderP();kpi3();
- const cur=$('#dProv').value;$('#dProv').innerHTML='<option value="">ทั้งเขต (ทุกจังหวัด)</option>'+M.provs.map(p=>`<option>${esc(p)}</option>`).join('');$('#dProv').value=cur;renderD();r4();dbInit0();cell6=null;render6();}
+ const cur=$('#dProv').value;$('#dProv').innerHTML='<option value="">ทั้งเขต (ทุกจังหวัด)</option>'+M.provs.map(p=>`<option>${esc(p)}</option>`).join('');$('#dProv').value=cur;renderD();r4();r7();dbInit0();cell6=null;render6();}
 const READ_URL='';
 async function pull(){
  if(READ_URL){try{const r=await fetch(READ_URL+'?action=data&t='+Date.now(),{cache:'no-store'});const j=JSON.parse(await r.text());if(j&&Array.isArray(j.sum)&&Array.isArray(j.stat))return {sum:j.sum,stat:j.stat,inno:Array.isArray(j.inno)?j.inno:null,via:'Apps Script'};}catch(e){}}
@@ -782,6 +856,35 @@ async function load(manual){const btn=$('#refresh');btn.disabled=true;btn.textCo
   if(manual)toast('อัปเดตไม่สำเร็จ — ยังแสดงข้อมูลเดิม',true);}
  btn.disabled=false;btn.textContent='↻ อัปเดต';}
 $('#xf').onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value='';};r1();r2();$('#refresh').onclick=()=>load(true);load(false);
+/* ===== เมนู ⑥ รายงานสถานะการกรอก/ยืนยันข้อมูล ===== */
+let f7='todo',pv7v='',q7v='';
+const S7={no:['○ ยังไม่เริ่มกรอก','no'],go:['● เริ่มกรอกแล้ว · ยังไม่ยืนยัน','go'],ok:['✓ ยืนยันแล้ว','ok']},RK7={no:0,go:1,ok:2};
+const H7=()=>M.hosp.map((h,i)=>({h,i}));
+function r7list(){const q=norm(q7v);let L=M.hosp.slice();
+ L=L.filter(h=>(f7=='all'||(f7=='todo'?h.status!='ok':h.status==f7))&&(!pv7v||h.prov==pv7v)&&(!q||norm(h.name+' '+h.prov).includes(q)));
+ return L.sort((a,b)=>RK7[a.status]-RK7[b.status]||(a.filled||0)-(b.filled||0)||a.name.localeCompare(b.name,'th'));}
+function r7(){const H=M.hosp,N=H.length,c={ok:0,go:0,no:0};H.forEach(h=>c[h.status]++);
+ const P=x=>N?x/N*100:0,pc=x=>Math.round(P(x));
+ $('#h7t').innerHTML=`รายงานสถานะ · <em>ยืนยันแล้ว ${c.ok} / ${N} แห่ง</em>`;
+ $('#r7hero').innerHTML=`<div class="r7ring" style="--p:${P(c.ok).toFixed(2)}"><div><b>${pc(c.ok)}%</b><small>ยืนยันแล้ว</small></div></div>
+  <div class="r7m"><div class="r7ttl">ยังไม่ยืนยัน <b>${c.go+c.no}</b> แห่ง · ต้องติดตาม</div><div class="r7bar"><i class="ok" style="width:${P(c.ok)}%"></i><i class="go" style="width:${P(c.go)}%"></i><i class="no" style="width:${P(c.no)}%"></i></div>
+  <div class="r7k">${['ok','go','no'].map(k=>`<button class="r7c ${k}" data-f="${k}"><span class="l">${S7[k][0]}</span><span class="v">${c[k]}<small>แห่ง</small></span><span class="s">${pc(c[k])}% ของ ${N} แห่ง</span></button>`).join('')}</div></div>`;
+ $$('#r7hero .r7c').forEach(b=>b.onclick=()=>{f7=b.dataset.f;pv7v='';$('#pv7').value='';r7t();$('#card7').scrollIntoView({behavior:'smooth',block:'start'});});
+ $('#r7pg').innerHTML=M.provs.map(p=>{const hs=H.filter(h=>h.prov==p),n=hs.length,k={ok:0,go:0,no:0};hs.forEach(h=>k[h.status]++);
+  return `<button class="r7p" data-p="${esc(p)}"><div class="t"><b>${esc(p)}</b><span>ยืนยัน <b>${k.ok}</b> / ${n} แห่ง</span></div><div class="r7bar s"><i class="ok" style="width:${n?k.ok/n*100:0}%"></i><i class="go" style="width:${n?k.go/n*100:0}%"></i><i class="no" style="width:${n?k.no/n*100:0}%"></i></div><div class="m">${k.go+k.no?`ยังไม่ยืนยัน ${k.go+k.no} แห่ง`+(k.no?` · ยังไม่เริ่ม ${k.no}`:''):'ยืนยันครบทุกแห่ง ✓'}</div></button>`;}).join('');
+ $$('#r7pg .r7p').forEach(b=>b.onclick=()=>{pv7v=b.dataset.p;$('#pv7').value=pv7v;if(f7=='ok')f7='todo';r7t();$('#card7').scrollIntoView({behavior:'smooth',block:'start'});});
+ const cur=pv7v;$('#pv7').innerHTML='<option value="">ทุกจังหวัด</option>'+M.provs.map(p=>`<option>${esc(p)}</option>`).join('');$('#pv7').value=M.provs.includes(cur)?cur:'';pv7v=$('#pv7').value;
+ r7t();}
+function r7t(){const H=M.hosp,c={ok:0,go:0,no:0};H.forEach(h=>c[h.status]++);
+ $('#chips7').innerHTML=[['todo','ต้องติดตาม (ยังไม่ยืนยัน)',c.go+c.no],['no','ยังไม่เริ่มกรอก',c.no],['go','เริ่มกรอกแล้ว ยังไม่ยืนยัน',c.go],['ok','ยืนยันแล้ว',c.ok],['all','ทั้งหมด',H.length]].map(([k,l,n])=>`<button class="chip ${f7==k?'on':''}" data-f="${k}">${l}<b>${n}</b></button>`).join('');
+ $$('#chips7 .chip').forEach(b=>b.onclick=()=>{f7=b.dataset.f;r7t();});
+ const L=r7list();
+ $('#t7').textContent=`รายชื่อโรงพยาบาล · ${L.length} แห่ง`;
+ $('#b7').innerHTML=L.length?L.map((h,i)=>{const [t,k]=S7[h.status],pct=Math.min(100,(h.filled||0));return `<tr class="r7r ${k}"><td class="c">${i+1}</td><td>${esc(h.prov)}</td><td><b>${esc(h.name)}</b></td><td><span class="r7s ${k}">${t}</span></td><td><div class="r7pb"><i class="${k}" style="width:${pct}%"></i></div><span class="r7pt">${f0(h.filled||0)} / 100 รายการ</span></td><td class="n">${h.value?f2(h.value):'<span class="dim">—</span>'}</td></tr>`;}).join(''):'<tr><td colspan="6" class="dim" style="text-align:center;padding:26px">ไม่พบโรงพยาบาลตามเงื่อนไขที่เลือก</td></tr>';}
+$('#pv7').onchange=e=>{pv7v=e.target.value;r7t();};$('#q7').oninput=e=>{q7v=e.target.value;r7t();};
+$('#x7').onclick=()=>{const L=r7list(),rows=L.map((h,i)=>({n:i+1,prov:h.prov,name:h.name,st:S7[h.status][0].replace(/^[○●✓]\s*/,''),filled:h.filled||0,val:h.value||0})),lab=({todo:'ต้องติดตาม (ยังไม่ยืนยัน)',no:'ยังไม่เริ่มกรอก',go:'เริ่มกรอกแล้ว ยังไม่ยืนยัน',ok:'ยืนยันแล้ว',all:'ทั้งหมด'})[f7];
+ exportXlsx(`รายงานสถานะการกรอกข้อมูล_${dstamp()}.xlsx`,[{name:'สถานะ รพ.',freeze:3,title:'รายงานสถานะการกรอกและยืนยันข้อมูล รพ. เขตสุขภาพที่ 8 ปี 2570',sub:`ข้อมูล ณ ${dataTime()} · แสดง: ${lab}${pv7v?' · จ.'+pv7v:''}${q7v?' · ค้นหา “'+q7v+'”':''} · ยืนยันแล้ว ${M.hosp.filter(h=>h.status=='ok').length} / ${M.hosp.length} แห่ง`,cols:[{h:'ลำดับ',k:'n',w:8,al:'center'},{h:'จังหวัด',k:'prov',w:16},{h:'โรงพยาบาล',k:'name',w:32},{h:'สถานะ',k:'st',w:28},{h:'กรอกแล้ว (จาก 100 รายการ)',k:'filled',w:22,al:'center'},{h:'มูลค่ารวม (บาท)',k:'val',w:20,fmt:NUMF}],rows,total:{name:'รวม '+rows.length+' แห่ง',val:{sum:rows.reduce((a,r)=>a+r.val,0)}}}]);};
+
 /* ===== ปุ่มปรับขนาดหน้าจอ: Auto (AI) / A− / A+ ===== */
 (()=>{
 const zr=document.getElementById('zr'),fz=document.getElementById('fz');
