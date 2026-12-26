@@ -243,6 +243,15 @@ html[data-theme=xmas] #fz .fza{color:#9B1C24}
 @media(max-width:900px){.r7hero{flex-direction:column;align-items:stretch}.r7ring{align-self:center}.r7k{grid-template-columns:1fr}}
 html[data-theme] #p7 .r7c{background:var(--bg)}
 @media print{#p7 .r7c{box-shadow:none}}
+/* เมนู ③ : ตารางสรุปมูลค่ามี 2 คอลัมน์ → ให้การ์ดตารางแคบลง กราฟกว้างขึ้น ไม่เหลือที่ว่างกลางตาราง */
+.grid{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+#cardT table{width:100%}
+#cardT td,#cardT th{padding-top:13px;padding-bottom:13px}
+#cardT td.n.v{font-size:15px}
+#cardT{display:flex;flex-direction:column}
+#cardT table{flex:1 1 auto;height:100%}
+#cardT .note{margin-top:12px}
 </style></head><body><div id="zr">
 <header class="hero"><div class="wrap"><div class="herotop"><div><h1>แดชบอร์ดแผนจัดซื้อยาร่วมเขตสุขภาพที่ 8 · ปีงบประมาณ 2570</h1><p>ยา 100 รายการ · 88 โรงพยาบาล · 7 จังหวัด</p></div><div class="upd"><div class="updrow"><div id="fz" role="group" aria-label="ปรับขนาดตัวอักษรและหน้าจอ"><button id="fzA" class="fza" type="button" aria-label="อัตโนมัติ (AI ปรับตามอุปกรณ์)" title="AI ปรับขนาดให้พอดีกับอุปกรณ์นี้">Auto</button><button id="fzM" class="fzb" type="button" aria-label="ย่อ">A−</button><div class="fzl" aria-live="polite"><span id="fzMode">อัตโนมัติ</span><b id="fzV">100%</b></div><button id="fzP" class="fzb" type="button" aria-label="ขยาย">A+</button></div><button id="refresh" class="updbtn" title="อัปเดตข้อมูลจาก Google Sheet">↻ อัปเดต</button></div><div id="updTxt" class="updtxt">กำลังเชื่อมต่อ…</div><div id="fileBox" style="display:none;margin-top:6px;text-align:right"><label class="updtxt" style="cursor:pointer;text-decoration:underline">หรือโหลดจากไฟล์ .xlsx ที่ดาวน์โหลดจากชีต<input type="file" id="xf" accept=".xlsx" hidden></label></div><div id="thm" role="group" aria-label="ธีมสี"><span class="tl">ธีมสี</span><button type="button" data-t="def" title="สีเดิม" aria-label="ธีมสีเดิม"></button><button type="button" data-t="blue" title="ฟ้าอ่อน" aria-label="ธีมฟ้าอ่อน"></button><button type="button" data-t="mint" title="เขียวมิ้นต์" aria-label="ธีมเขียวมิ้นต์"></button><button type="button" data-t="pink" title="ชมพู" aria-label="ธีมชมพู"></button><button type="button" data-t="lav" title="ม่วงลาเวนเดอร์" aria-label="ธีมม่วงลาเวนเดอร์"></button><button type="button" data-t="xmas" title="คริสต์มาส" aria-label="ธีมคริสต์มาส"></button></div></div></div>
 <div class="menu" id="menu"><button data-p="p1" class="on">① ยา 100 รายการ</button><button data-p="p2">② ตรวจชื่อยา</button><button data-p="p3">③ มูลค่ารายจังหวัด</button><button data-p="p4">④ นวัตกรรมไทย / GPO</button><button data-p="p6">⑤ ฐานข้อมูล</button><button data-p="p7">⑥ รายงานสถานะ</button></div></div></header>
@@ -274,7 +283,7 @@ html[data-theme] #p7 .r7c{background:var(--bg)}
   <div class="card" id="cardC"><div class="ch"><h2>อันดับ จังหวัด มูลค่าสูงสุด</h2><div class="acts"><button id="cPng">PNG</button><button class="p" id="cPdf">PDF</button><button id="cZoom" title="ขยายกราฟเต็มจอ">⤢ ขยาย</button></div></div><div id="chart"></div></div>
   <div class="card" id="cardT"><div class="ch"><h2>ตารางสรุปข้อมูลมูลค่า</h2><div class="acts"><button class="x" id="tXls">Excel</button><button id="tPng">PNG</button><button class="p" id="tPdf">PDF</button></div></div>
    <table><thead><tr id="tHead"></tr></thead><tbody id="tBody"></tbody><tfoot id="tFoot"></tfoot></table>
-   <p class="note">มูลค่ารวมเฉพาะข้อมูลที่ รพ. กรอกแล้ว (ยังไม่ยืนยันก็นับ) · ปริมาณรวมเป็นผลรวมตามหน่วยที่ รพ. กรอก ใช้เป็นภาพรวมเท่านั้น</p></div>
+   <p class="note">มูลค่ารวมเฉพาะข้อมูลที่ รพ. กรอกแล้ว (ยังไม่ยืนยันก็นับ)</p></div>
  </div>
  <div class="card" id="cardD" style="margin-top:16px"><div class="ch"><h2>รายการยา แยกตามจังหวัด</h2><div class="acts"><button class="x" id="dXls">Excel</button><button id="dZoom" title="ขยายตารางเต็มจอ">⤢ ขยาย</button></div></div>
   <div class="ctl"><select id="dProv"></select><input type="search" id="dQ" placeholder="ค้นหาชื่อยา หรือรหัส GPU…"></div>
@@ -562,9 +571,9 @@ function chartSVG(){const W=640,H=400,L=58,R=12,T=26,B=64,pw=W-L-R,ph=H-T-B,mx=n
  const bw=pw/rowsP.length;rowsP.forEach((r,i)=>{const h=ph*r.v/mx,x=L+i*bw+bw*.2,w=bw*.6,y=T+ph-h;s+=`<g data-tip="${esc(r.p)}: ${money(r.v)}"><path d="M${x} ${T+ph}V${y+5}Q${x} ${y} ${x+5} ${y}H${x+w-5}Q${x+w} ${y} ${x+w} ${y+5}V${T+ph}Z" fill="${r.c}"/><text x="${x+w/2}" y="${y-6}" text-anchor="middle" font-size="12" font-weight="700" fill="#17233B">${short(r.v)}</text><text x="${x+w/2}" y="${T+ph+16}" text-anchor="end" font-size="12" fill="#17233B" transform="rotate(-30 ${x+w/2} ${T+ph+16})">${esc(r.p)}</text></g>`;});
  return s+'</svg>';}
 const sortedP=()=>[...rowsP].sort(cmp(stP.k,stP.d));
-function renderP(){sortHead('#tHead',[['p','จังหวัด'],['q','ปริมาณรวม',1],['v','มูลค่ารวม (บาท)',1]],stP,renderP);
- $('#tBody').innerHTML=sortedP().map(r=>`<tr><td>${esc(r.p)}</td><td class="n q">${f0(r.q)}</td><td class="n v">${money(r.v)}</td></tr>`).join('');
- $('#tFoot').innerHTML=`<tr><td>รวมทั้งเขต</td><td class="n">${f0(totP.q)}</td><td class="n" style="color:#17703F">${money(totP.v)}</td></tr>`;}
+function renderP(){sortHead('#tHead',[['p','จังหวัด'],['v','มูลค่ารวม (บาท)',1]],stP,renderP);
+ $('#tBody').innerHTML=sortedP().map(r=>`<tr><td>${esc(r.p)}</td><td class="n v">${money(r.v)}</td></tr>`).join('');
+ $('#tFoot').innerHTML=`<tr><td>รวมทั้งเขต</td><td class="n" style="color:#17703F">${money(totP.v)}</td></tr>`;}
 const dS={k:'val',d:-1};let lastD=[];
 function renderD(){const p=$('#dProv').value;sortHead('#dHead',[['name','ชื่อยา'],['gpu','รหัส GPU'],['qty','ปริมาณรวม',1],['val','มูลค่ารวม (บาท)',1]],dS,renderD);$('#dHead').insertAdjacentHTML('afterbegin','<th class="n" style="width:64px">ลำดับ</th>');
  const q=norm($('#dQ').value.trim());
@@ -576,9 +585,9 @@ $('#dProv').onchange=renderD;$('#dQ').oninput=renderD;
 function kpi3(){const c={ok:0,go:0,no:0};M.hosp.forEach(h=>c[h.status]++);const tot=M.hosp.reduce((s,h)=>s+h.value,0),n=M.hosp.length;
  $('#k3').innerHTML=`<div class="kpi"><div class="l">มูลค่าจัดซื้อรวม</div><div class="v">${(tot/1e6).toLocaleString('th-TH',{maximumFractionDigits:1})}<small>ล้านบาท</small></div><div class="s">จาก ${n} รพ. · ${M.order.length} รายการยา</div></div><div class="kpi g"><div class="l">✓ ยืนยันแล้ว</div><div class="v">${c.ok}<small>/ ${n} แห่ง</small></div></div><div class="kpi a"><div class="l">● กำลังกรอก</div><div class="v">${c.go}<small>แห่ง</small></div></div><div class="kpi n"><div class="l">○ ยังไม่เริ่ม</div><div class="v">${c.no}<small>แห่ง</small></div></div>`;}
 $('#cPng').onclick=()=>svgPng(chartSVG().replace('width="100%"','width="640" height="400"'),640,400,`มูลค่ารายจังหวัด_${dstamp()}.png`);
-$('#tPng').onclick=()=>{const d=sortedP(),W=720,rh=36,H=64+rh*(d.length+2)+30;let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Sarabun,Tahoma,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><text x="20" y="32" font-size="18" font-weight="700" fill="#14284B">ตารางสรุปข้อมูลมูลค่า · ยา 100 รายการ ปี 2570</text><rect x="0" y="48" width="${W}" height="${rh}" fill="#F3F5F9"/><text x="20" y="71" font-size="14" font-weight="700" fill="#56627A">จังหวัด</text><text x="420" y="71" font-size="14" font-weight="700" fill="#56627A" text-anchor="end">ปริมาณรวม</text><text x="${W-20}" y="71" font-size="14" font-weight="700" fill="#56627A" text-anchor="end">มูลค่ารวม (บาท)</text>`;
- d.forEach((r,i)=>{const y=48+rh*(i+1);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#E3E7EF"/><text x="20" y="${y+23}" font-size="14">${esc(r.p)}</text><text x="420" y="${y+23}" font-size="14" font-weight="700" text-anchor="end">${f0(r.q)}</text><text x="${W-20}" y="${y+23}" font-size="14" font-weight="700" text-anchor="end" fill="#17703F">${money(r.v)}</text>`;});
- const y=48+rh*(d.length+1);s+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="#F3F5F9"/><text x="20" y="${y+23}" font-size="14" font-weight="700">รวมทั้งเขต</text><text x="420" y="${y+23}" font-size="14" font-weight="700" text-anchor="end">${f0(totP.q)}</text><text x="${W-20}" y="${y+23}" font-size="14" font-weight="700" text-anchor="end" fill="#17703F">${money(totP.v)}</text></svg>`;svgPng(s,W,H,`ตารางสรุปมูลค่า_${dstamp()}.png`);};
+$('#tPng').onclick=()=>{const d=sortedP(),W=720,rh=36,H=64+rh*(d.length+2)+30;let s=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" font-family="Sarabun,Tahoma,sans-serif"><rect width="${W}" height="${H}" fill="#fff"/><text x="20" y="32" font-size="18" font-weight="700" fill="#14284B">ตารางสรุปข้อมูลมูลค่า · ยา 100 รายการ ปี 2570</text><rect x="0" y="48" width="${W}" height="${rh}" fill="#F3F5F9"/><text x="20" y="71" font-size="14" font-weight="700" fill="#56627A">จังหวัด</text><text x="${W-20}" y="71" font-size="14" font-weight="700" fill="#56627A" text-anchor="end">มูลค่ารวม (บาท)</text>`;
+ d.forEach((r,i)=>{const y=48+rh*(i+1);s+=`<line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#E3E7EF"/><text x="20" y="${y+23}" font-size="14">${esc(r.p)}</text><text x="${W-20}" y="${y+23}" font-size="14" font-weight="700" text-anchor="end" fill="#17703F">${money(r.v)}</text>`;});
+ const y=48+rh*(d.length+1);s+=`<rect x="0" y="${y}" width="${W}" height="${rh}" fill="#F3F5F9"/><text x="20" y="${y+23}" font-size="14" font-weight="700">รวมทั้งเขต</text><text x="${W-20}" y="${y+23}" font-size="14" font-weight="700" text-anchor="end" fill="#17703F">${money(totP.v)}</text></svg>`;svgPng(s,W,H,`ตารางสรุปมูลค่า_${dstamp()}.png`);};
 function pdf(id){const c=$(id);c.classList.add('printing');document.body.classList.add('pp');setTimeout(()=>{window.print();setTimeout(()=>{c.classList.remove('printing');document.body.classList.remove('pp');},500);},50);}
 $('#cPdf').onclick=()=>pdf('#cardC');
 const ZM=[['#cardC','#cZoom','ขยายกราฟเต็มจอ','ย่อกราฟกลับ'],['#cardD','#dZoom','ขยายตารางเต็มจอ','ย่อตารางกลับ'],['#card4','#z4','ขยายตารางเต็มจอ','ย่อตารางกลับ'],['#card7','#z7','ขยายตารางเต็มจอ','ย่อตารางกลับ']];
@@ -587,7 +596,7 @@ ZM.forEach(([c,b])=>{$(b).onclick=()=>zoomCard(c,!$(c).classList.contains('zoom'
 document.addEventListener('keydown',e=>{if(e.key==='Escape')zoomCard('',false);});
 $('#tPdf').onclick=()=>pdf('#cardT');
 const dataTime=()=>mode=='live'?new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'}):SNAP_TIME+' (สแนปช็อต)';
-$('#tXls').onclick=()=>{const d=sortedP().map(r=>({p:r.p,q:r.q,v:r.v}));exportXlsx(`มูลค่าจัดซื้อรายจังหวัด_${dstamp()}.xlsx`,[{name:'มูลค่ารายจังหวัด',freeze:0,title:'มูลค่าจัดซื้อยาร่วมเขตสุขภาพที่ 8 รายจังหวัด · ยา 100 รายการ ปี 2570',sub:`ข้อมูล ณ ${dataTime()} · ปริมาณรวมเป็นผลรวมตามหน่วยย่อยที่ รพ. กรอก ใช้เป็นภาพรวมเท่านั้น`,cols:[{h:'จังหวัด',k:'p',w:22},{h:'ปริมาณรวม',k:'q',w:20,fmt:INTF},{h:'มูลค่ารวม (บาท)',k:'v',w:24,fmt:NUMF}],rows:d,total:{p:'รวมทั้งเขต',q:{sum:totP.q},v:{sum:totP.v}}}]);};
+$('#tXls').onclick=()=>{const d=sortedP().map(r=>({p:r.p,v:r.v}));exportXlsx(`มูลค่าจัดซื้อรายจังหวัด_${dstamp()}.xlsx`,[{name:'มูลค่ารายจังหวัด',freeze:0,title:'มูลค่าจัดซื้อยาร่วมเขตสุขภาพที่ 8 รายจังหวัด · ยา 100 รายการ ปี 2570',sub:`ข้อมูล ณ ${dataTime()}`,cols:[{h:'จังหวัด',k:'p',w:22},{h:'มูลค่ารวม (บาท)',k:'v',w:24,fmt:NUMF}],rows:d,total:{p:'รวมทั้งเขต',v:{sum:totP.v}}}]);};
 $('#dXls').onclick=()=>{const p=$('#dProv').value||'ทั้งเขต';exportXlsx(`รายการยา_${p}_${dstamp()}.xlsx`,[{name:'รายการยา',freeze:3,title:`มูลค่าจัดซื้อรายการยา · ${p} · ปี 2570`,sub:`ข้อมูล ณ ${dataTime()}`,cols:[{h:'ชื่อยา',k:'name',w:46,wrap:1},{h:'รหัส GPU',k:'gpu',w:12,al:'center'},{h:'ปริมาณรวม',k:'qty',w:16,fmt:INTF},{h:'มูลค่ารวม (บาท)',k:'val',w:20,fmt:NUMF}],rows:lastD,total:{name:'รวม',val:{sum:lastD.reduce((a,r)=>a+r.val,0)}}}]);};
 
 /* ===== เมนู 4 ===== */
